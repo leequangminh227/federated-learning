@@ -42,11 +42,14 @@ class FedLWSServer:
         
         # Aggregate layer by layer
         for key in global_dict.keys():
-            # Weighted average
-            global_dict[key] = torch.zeros_like(global_dict[key])
+            # Weighted average - keep original dtype
+            original_dtype = global_dict[key].dtype
+            global_dict[key] = torch.zeros_like(global_dict[key], dtype=torch.float32)
             for client_model, weight in zip(client_models, weights):
                 client_dict = client_model.state_dict()
-                global_dict[key] += weight * client_dict[key]
+                global_dict[key] += weight * client_dict[key].float()
+            # Convert back to original dtype
+            global_dict[key] = global_dict[key].to(original_dtype)
         
         # Update global model
         self.global_model.load_state_dict(global_dict)

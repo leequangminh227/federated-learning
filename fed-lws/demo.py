@@ -337,6 +337,8 @@ def save_results(results_dict, save_dir='results'):
 
 def main():
     """Main function để chạy tất cả experiments"""
+    import sys
+    
     # Setup
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     print(f"Đang sử dụng device: {device}")
@@ -348,8 +350,20 @@ def main():
     lr = 0.01
     batch_size = 32
     
-    # Datasets và split types
-    datasets = ['mnist', 'cifar10']
+    # Parse command line arguments
+    if len(sys.argv) > 1:
+        dataset_arg = sys.argv[1].lower()
+        if dataset_arg in ['mnist', 'cifar10']:
+            datasets = [dataset_arg]
+            print(f"\n🎯 Chạy chỉ dataset: {dataset_arg.upper()}")
+        else:
+            print(f"⚠️  Dataset '{sys.argv[1]}' không hợp lệ. Chạy tất cả datasets.")
+            datasets = ['mnist', 'cifar10']
+    else:
+        # Datasets và split types
+        datasets = ['mnist', 'cifar10']
+        print(f"\n🎯 Chạy tất cả datasets: MNIST & CIFAR-10")
+    
     split_types = ['uniform', 'random']
     
     # Chạy tất cả experiments

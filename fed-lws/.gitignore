@@ -3,9 +3,9 @@ data/
 datasets/
 
 # Results
-results/
-*.png
-*.json
+# results/
+# *.png
+# *.json
 
 # Python
 __pycache__/

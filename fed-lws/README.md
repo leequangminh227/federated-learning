@@ -32,10 +32,37 @@ fed-lws/
 pip install -r requirements.txt
 ```
 
+**Lưu ý**: Nếu máy có GPU, cần cài PyTorch với CUDA support:
+```bash
+# Gỡ phiên bản CPU-only
+pip uninstall torch torchvision
+
+# Cài phiên bản CUDA (ví dụ CUDA 11.8)
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+```
+
 2. Chạy demo:
 
+**Chạy tất cả datasets:**
 ```bash
 python demo.py
+```
+
+**Chạy chỉ MNIST:**
+```bash
+python demo.py mnist
+```
+
+**Chạy chỉ CIFAR-10:**
+```bash
+python demo.py cifar10
+```
+
+**Quick demo (nhanh hơn):**
+```bash
+python quick_demo.py          # Mặc định MNIST
+python quick_demo.py mnist    # Chỉ MNIST
+python quick_demo.py cifar10  # Chỉ CIFAR-10
 ```
 
 ## Demo Script
